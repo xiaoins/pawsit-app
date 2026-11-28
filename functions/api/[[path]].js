@@ -1,6 +1,6 @@
 // Cloudflare Pages Function: same-origin /api proxy to the PawSit backend.
 // Keeping the browser on HTTPS and the backend on HTTP avoids mixed-content and CORS.
-const ORIGIN = 'http://47.108.93.119.nip.io:8080'
+const ORIGIN = 'https://edinburgh-imported-encyclopedia-criticism.trycloudflare.com'
 
 export async function onRequest(context) {
   const { request } = context

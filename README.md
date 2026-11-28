@@ -53,7 +53,7 @@
 ## Cloudflare Pages 部署
 
 - 构建命令：`npm run build`，输出目录：`dist`
-- `functions/api/[[path]].js` 会把浏览器发往同源 `/api/*` 的请求代理到线上后端 `http://47.108.93.119.nip.io:8080`
+- `functions/api/[[path]].js` 会把浏览器发往同源 `/api/*` 的请求代理到线上后端 `https://edinburgh-imported-encyclopedia-criticism.trycloudflare.com`
 - 生产构建自动使用相对路径 API（`import.meta.env.PROD`），无需在浏览器里写死 IP
 - 推送到 `main` 后由 Cloudflare Pages 自动构建发布
 
