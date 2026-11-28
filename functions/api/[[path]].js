@@ -11,15 +11,16 @@ export async function onRequest(context) {
     headers.delete('host')
     headers.delete('content-length')
     const method = request.method
-    const init = { method, headers, redirect: 'manual' }
+    const init = { method, headers, redirect: 'manual', cache: 'no-store' }
     if (method !== 'GET' && method !== 'HEAD') {
-      init.body = request.body
+      init.body = await request.arrayBuffer()
     }
     const upstream = await fetch(target, init)
     const outHeaders = new Headers(upstream.headers)
     outHeaders.delete('content-encoding')
     outHeaders.delete('content-length')
     outHeaders.delete('transfer-encoding')
+    outHeaders.set('cache-control', 'no-store')
     return new Response(upstream.body, { status: upstream.status, headers: outHeaders })
   } catch (e) {
     return new Response(
