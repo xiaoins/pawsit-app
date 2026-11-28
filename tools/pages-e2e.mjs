@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core'
-const app = 'https://pawsit-app.pages.dev'
-const story = 'https://pawsit-story.pages.dev'
+const app = 'https://app.xiaoins.top'
+const story = 'https://xiaoins.top'
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
@@ -14,7 +14,7 @@ async function login(page, account, password) {
   await page.locator('input[name="account"]').fill(account)
   await page.locator('input[name="password"]').fill(password)
   await page.locator('.auth-submit').click()
-  await page.waitForTimeout(2200)
+  await page.waitForTimeout(3200)
 }
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
 const page = await ctx.newPage()
@@ -24,6 +24,7 @@ page.on('pageerror', (e) => errors.push(e.message))
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
 page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('favicon')) bad.push(`${r.status()} ${r.url()}`) })
 await login(page, 'owner@pawsit.cn', '123456')
+await page.getByText('奶油', { exact: false }).first().waitFor({ timeout: 12000 }).catch(() => {})
 let text = await page.locator('body').innerText()
 check('线上宠主登录成功', page.url().includes('/#/home'))
 check('线上接口返回真实首页', text.includes('豆豆妈') && text.includes('奶油'))
@@ -33,7 +34,7 @@ text = await page.locator('body').innerText()
 check('线上预约页加载服务', text.includes('家庭式寄养') || text.includes('寄养'))
 await page.screenshot({ path: 'D:/test/pages-owner.png' })
 await page.goto(`${app}/#/orders`, { waitUntil: 'networkidle' })
-await page.waitForTimeout(1500)
+await page.locator('.ord').first().waitFor({ timeout: 12000 }).catch(() => {})
 check('线上订单查询可用', (await page.locator('.ord').count()) > 0)
 
 const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -50,9 +51,11 @@ const ctx3 = await browser.newContext({ viewport: { width: 1440, height: 900 } }
 const storyPage = await ctx3.newPage()
 await storyPage.goto(story, { waitUntil: 'networkidle' })
 await storyPage.waitForTimeout(3500)
-await storyPage.getByRole('button', { name: '进入系统' }).click()
-await storyPage.waitForTimeout(2000)
-check('官网进入系统跳转到 app', storyPage.url().startsWith(app))
+await storyPage.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+await storyPage.waitForTimeout(2200)
+await storyPage.getByRole('button', { name: '立即预约（宠物主人）' }).click()
+await storyPage.waitForTimeout(2500)
+check('官网 CTA 跳转到 app', storyPage.url().startsWith(app))
 
 check('无前端接口 4xx/5xx', bad.length === 0)
 check('无控制台错误', errors.length === 0)
