@@ -4,7 +4,7 @@
 
 - 技术栈：Vue 3 + Vite + Element Plus + Pinia + Vue Router
 - 开发端口：`5180`
-- 后端接口：默认 `http://localhost:8080`，可用 `VITE_API_BASE_URL` 覆盖
+- 后端接口：本地默认 `http://localhost:8080`；生产环境通过 `functions/api/[[path]].js` 同源代理到服务器，避免 HTTPS 混合内容
 - 官网 / 品牌叙事站：[pawsit-story](https://github.com/xiaoins/pawsit-story)
 
 ## 界面预览
@@ -49,6 +49,13 @@
 - 订单管理：多条件查询、管理员取消退款、Excel 导出
 
 角色之间相互隔离：宠主与护理师不能互相跳转，只能退出后重新登录；管理员登录后自动进入 `/admin`。
+
+## Cloudflare Pages 部署
+
+- 构建命令：`npm run build`，输出目录：`dist`
+- `functions/api/[[path]].js` 会把浏览器发往同源 `/api/*` 的请求代理到线上后端 `http://47.108.93.119:8080`
+- 生产构建自动使用相对路径 API（`import.meta.env.PROD`），无需在浏览器里写死 IP
+- 推送到 `main` 后由 Cloudflare Pages 自动构建发布
 
 ## 快速开始
 

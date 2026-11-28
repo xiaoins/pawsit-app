@@ -1,4 +1,8 @@
-export const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/+$/, '')
+const configuredBase = import.meta.env.VITE_API_BASE_URL
+export const API_BASE = (import.meta.env.DEV
+  ? (configuredBase || 'http://localhost:8080')
+  : ''
+).replace(/\/+$/, '')
 const BASE = API_BASE
 const TOKEN_KEY = 'pawsit.token.v1'
 const USER_KEY = 'pawsit.user.v1'
@@ -64,7 +68,7 @@ async function request(path, { method = 'GET', body, query } = {}) {
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch {
-    throw new ApiError('无法连接后端服务，请确认 localhost:8080 已启动', 0, 0)
+    throw new ApiError('无法连接后端服务，请检查网络或服务状态', 0, 0)
   }
 
   let payload = null
