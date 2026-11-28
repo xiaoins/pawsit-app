@@ -1,7 +1,7 @@
 const configuredBase = import.meta.env.VITE_API_BASE_URL
-export const API_BASE = (import.meta.env.DEV
-  ? (configuredBase || 'http://localhost:8080')
-  : ''
+const PROD_API = 'https://edinburgh-imported-encyclopedia-criticism.trycloudflare.com'
+export const API_BASE = (configuredBase
+  || (import.meta.env.DEV ? 'http://localhost:8080' : PROD_API)
 ).replace(/\/+$/, '')
 const BASE = API_BASE
 const TOKEN_KEY = 'pawsit.token.v1'

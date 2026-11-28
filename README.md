@@ -4,7 +4,7 @@
 
 - 技术栈：Vue 3 + Vite + Element Plus + Pinia + Vue Router
 - 开发端口：`5180`
-- 后端接口：本地默认 `http://localhost:8080`；生产环境通过 `functions/api/[[path]].js` 同源代理到服务器，避免 HTTPS 混合内容
+- 后端接口：本地默认 `http://localhost:8080`；生产默认直连 HTTPS Tunnel，可用 `VITE_API_BASE_URL` 覆盖
 - 官网 / 品牌叙事站：[pawsit-story](https://github.com/xiaoins/pawsit-story)
 
 ## 界面预览
