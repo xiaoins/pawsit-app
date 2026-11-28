@@ -1,0 +1,88 @@
+/* Element Plus 换肤：只覆盖变量与圆角，组件行为保持默认 */
+:root {
+  --el-color-primary: #ff8a5c;
+  --el-color-primary-light-3: #ffae8c;
+  --el-color-primary-light-5: #ffc7ad;
+  --el-color-primary-light-7: #ffddc9;
+  --el-color-primary-light-8: #ffe8da;
+  --el-color-primary-light-9: #fff2ea;
+  --el-color-primary-dark-2: #ee6f45;
+
+  --el-color-success: #7fb174;
+  --el-color-success-light-9: #eef6ec;
+  --el-color-warning: #f2b94e;
+  --el-color-warning-light-9: #fef6e6;
+  --el-color-danger: #e2664c;
+  --el-color-info: #a48f7d;
+
+  --el-text-color-primary: #33261d;
+  --el-text-color-regular: #6e5b4c;
+  --el-text-color-secondary: #a48f7d;
+  --el-border-color: #f3e2c8;
+  --el-border-color-light: #f7ead6;
+  --el-border-color-lighter: #faf1e2;
+  --el-border-color-extra-light: #fcf6ec;
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #fffdf8;
+
+  --el-border-radius-base: 12px;
+  --el-border-radius-small: 10px;
+  --el-border-radius-round: 999px;
+  --el-font-family: var(--font-sans);
+  --el-box-shadow-light: 0 14px 34px rgba(146, 100, 52, 0.1);
+}
+
+.el-button {
+  border-radius: 999px;
+  font-weight: 700;
+}
+.el-button--primary {
+  border: none;
+  background: linear-gradient(180deg, var(--coral), var(--coral-deep));
+}
+.el-message {
+  border-radius: 14px;
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+.el-select__wrapper,
+.el-input__wrapper {
+  border-radius: 12px;
+}
+.el-message-box {
+  border-radius: 22px;
+  border: 1.5px solid var(--line);
+  padding: 20px 20px 16px;
+  background: #fffdf8;
+}
+.el-message-box__title {
+  font-weight: 900;
+  color: var(--ink);
+}
+.el-message-box__message {
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.el-dialog {
+  border-radius: 24px;
+  border: 1.5px solid var(--line);
+  background: #fffdf8;
+  padding: 0;
+  overflow: hidden;
+}
+.el-dialog__header {
+  margin: 0;
+  padding: 20px 22px 10px;
+}
+.el-dialog__body {
+  padding: 6px 22px 18px;
+}
+.el-dialog__footer {
+  padding: 0 22px 20px;
+}
+.el-dialog__headerbtn {
+  top: 14px;
+  right: 14px;
+}

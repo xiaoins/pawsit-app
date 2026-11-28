@@ -1,0 +1,39 @@
+:root {
+  --bg: #fff6e9;
+  --surface: #ffffff;
+  --surface-warm: #fffbf2;
+
+  --butter: #ffd37a;
+  --butter-deep: #f2b94e;
+  --butter-soft: #ffe9ae;
+  --butter-faint: #fff3d6;
+
+  --coral: #ff8a5c;
+  --coral-deep: #ee6f45;
+  --coral-soft: #ffefe7;
+
+  --sky: #9cc7e8;
+  --sky-soft: #ddeef9;
+  --sky-faint: #edf7fd;
+
+  --mint: #b9d8b2;
+  --mint-deep: #7fb174;
+  --mint-soft: #dcefd7;
+
+  --ink: #33261d;
+  --ink-2: #6e5b4c;
+  --ink-3: #a48f7d;
+
+  --line: #f3e2c8;
+  --line-strong: #e8cfa8;
+
+  --shadow-card: 0 14px 34px rgba(146, 100, 52, 0.08);
+  --shadow-pop: 0 8px 18px rgba(238, 111, 69, 0.28);
+
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+
+  --font-sans: "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
