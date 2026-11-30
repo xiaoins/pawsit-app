@@ -5,7 +5,8 @@
 - 技术栈：Vue 3 + Vite + Element Plus + Pinia + Vue Router
 - 开发端口：`5180`
 - 后端接口：本地默认 `http://localhost:8080`；生产默认直连 HTTPS Tunnel，可用 `VITE_API_BASE_URL` 覆盖
-- 官网 / 品牌叙事站：[pawsit-story](https://github.com/xiaoins/pawsit-story)
+- 线上地址：<https://pawsitapp.xiaoins.top>
+- 官网 / 品牌叙事站：<https://pawsitstory.xiaoins.top>
 
 ## 界面预览
 
@@ -52,10 +53,10 @@
 
 ## Cloudflare Pages 部署
 
+- 线上地址：<https://pawsitapp.xiaoins.top>
 - 构建命令：`npm run build`，输出目录：`dist`
-- `functions/api/[[path]].js` 会把浏览器发往同源 `/api/*` 的请求代理到线上后端 `https://edinburgh-imported-encyclopedia-criticism.trycloudflare.com`
-- 生产构建自动使用相对路径 API（`import.meta.env.PROD`），无需在浏览器里写死 IP
 - 推送到 `main` 后由 Cloudflare Pages 自动构建发布
+- 生产环境 API 默认使用 HTTPS 后端；如需替换，在 Cloudflare Pages 配置 `VITE_API_BASE_URL` 后重新构建
 
 ## 快速开始
 
