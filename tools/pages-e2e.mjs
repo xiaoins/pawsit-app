@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core'
-const app = 'https://app.xiaoins.top'
-const story = 'https://xiaoins.top'
+const app = 'https://pawsitapp.xiaoins.top'
+const story = 'https://pawsitstory.xiaoins.top'
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   headless: true,
@@ -49,7 +49,7 @@ await admin.screenshot({ path: 'D:/test/pages-admin.png' })
 
 const ctx3 = await browser.newContext({ viewport: { width: 1440, height: 900 } })
 const storyPage = await ctx3.newPage()
-await storyPage.goto(story, { waitUntil: 'networkidle' })
+await storyPage.goto(story, { waitUntil: 'domcontentloaded' })
 await storyPage.waitForTimeout(3500)
 await storyPage.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
 await storyPage.waitForTimeout(2200)
